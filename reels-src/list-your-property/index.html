@@ -35,7 +35,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#2A0C72}
 .notif .t2{font-size:25px;font-weight:500;color:#7d76a0}
 #grain{position:absolute;left:-40px;top:-40px;width:1160px;height:2000px;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
 #vig{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;background:radial-gradient(ellipse 75% 62% at 50% 50%,rgba(0,0,0,0) 58%,rgba(14,2,48,.5) 100%)}
+.t{display:inline-block;vertical-align:top;position:relative}
+.t img{position:absolute;display:block}
 </style>
+<script src="sprites/manifest.js"></script>
 </head>
 <body>
 <div id="stage">
@@ -134,6 +137,24 @@ function hash(s){ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))|0; return 
 const SM = 15; // stop-motion fps
 const q = t => Math.floor(t*SM)/SM;
 function jit(id,t,amp=3,rot=0.7){ const k=Math.floor(t*SM)+hash(id)%997; return {x:(rnd(k)-.5)*2*amp, y:(rnd(k+7.3)-.5)*2*amp, r:(rnd(k+3.1)-.5)*2*rot}; }
+
+
+// ---------- text sprites (fonts rendered ahead of time) ----------
+const SPR = (window.SPRITES && /sprites=1/.test(location.search)) ? window.SPRITES : null;
+const SEEN = {};
+function sig(el,text){ const c=getComputedStyle(el);
+  return [text,c.fontSize,c.fontWeight,c.fontFamily,c.color,c.textShadow,c.letterSpacing,c.lineHeight].join('|'); }
+function keyOf(str){ let h1=0x811c9dc5,h2=7; for(let i=0;i<str.length;i++){ h1=Math.imul(h1^str.charCodeAt(i),16777619)>>>0; h2=(h2*31+str.charCodeAt(i))>>>0; } return h1.toString(36)+h2.toString(36); }
+function wrapText(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null); const nodes=[];
+  while(w.nextNode()){ const n=w.currentNode; if(n.nodeValue.trim() && !(n.parentNode.classList&&n.parentNode.classList.contains('t')) && n.parentNode.tagName!=='SCRIPT' && n.parentNode.tagName!=='STYLE' && n.parentNode.tagName!=='TITLE') nodes.push(n); }
+  nodes.forEach(n=>{ const parent=n.parentNode; const text=n.nodeValue; const sg=sig(parent,text); const k=keyOf(sg);
+    const sp=document.createElement('span'); sp.className='t'; sp.dataset.k=k;
+    if(SPR){ const m=SPR[k]; if(m){ sp.style.width=m.w+'px'; sp.style.height=m.h+'px'; sp.innerHTML=`<img src="sprites/${k}.png" style="left:${-m.pad}px;top:${-m.pad}px">`; } else { sp.textContent=text; console.log('MISSING',text); } }
+    else { sp.textContent=text; if(!SEEN[k]){ const c=getComputedStyle(parent); SEEN[k]={text, fontSize:c.fontSize,fontWeight:c.fontWeight,fontFamily:c.fontFamily,color:c.color,textShadow:c.textShadow,letterSpacing:c.letterSpacing,lineHeight:c.lineHeight,direction:c.direction}; } }
+    parent.replaceChild(sp,n); });
+}
+window.SEEN=SEEN;
 
 // ---------- logo ----------
 const LOGO = `<svg viewBox="0 0 288.62 90.27" width="100%" height="100%"><g><path fill="#F95A60" d="M288.62,26l-3.57-2.28V8.24h-9.41a6.250,6.250,0,0,0-6.2,5.48L248,0h0L207.34,26l5.46,8.54,0,0a36.18,36.18,0,0,0-1.44,10.2A36.82,36.82,0,0,0,276.63,68h0a36.61,36.61,0,0,0,8.42-23.4h0v-13ZM248.22,65.8a21.170,21.170,0,1,1,21.170-21.170A21.200,21.200,0,0,1,248.22,65.8Z"/><g fill="#fff"><circle cx="18.54" cy="12.95" r="4.28"/><circle cx="30.53" cy="12.95" r="4.28"/><circle cx="76.95" cy="76.86" r="4.28"/><path d="M169.05,26.8A22.77,22.77,0,0,0,155.88,31V14.53H152a5.88,5.88,0,0,0-5.88,5.88V62.86h-11.8V49.69A22.92,22.92,0,1,0,93,63.26a23.21,23.21,0,0,0,7.36,6.47,22.83,22.83,0,0,0,10.860,2.870h13.36a13.11,13.11,0,0,1-3.21,7.8,3.82,3.82,0,0,0-.17,4.76l3.72,5.11a22.94,22.94,0,0,0,8.49-12,17.62,17.62,0,0,0,.94-5.65h34.71a22.9,22.9,0,0,0,0-45.8ZM124.57,49.69V62.86H111.42a13.18,13.18,0,1,1,13.17-13.17Zm44.48,13.17H155.88V49.7a13.17,13.17,0,1,1,13.17,13.16Z"/><path d="M74.68,42.72v7A13.18,13.18,0,0,1,61,62.83a13,13,0,0,1-9.76-5.07,27,27,0,0,1-4.85,9.08,22.74,22.74,0,0,0,15.68,5.73c12.5-.29,22.35-10.81,22.35-23.32V36.9H80.5A5.82,5.82,0,0,0,74.68,42.72Z"/><path d="M48.36,49.85v-8.1l2.22-3.47-2.22-1.43V27.23H42.5a3.89,3.89,0,0,0-3.86,3.41L25.29,22.1h0L0,38.28l3.4,5.31h0a22.54,22.54,0,0,0-.9,6.34,22.9,22.9,0,0,0,40.590,14.5h0a22.82,22.82,0,0,0,5.24-14.57ZM25.44,63.05A13.18,13.18,0,1,1,38.61,49.88,13.19,13.19,0,0,1,25.44,63.05Z"/></g></g></svg>`;
@@ -360,8 +381,9 @@ function render(t){
   const f=Math.floor(t*30); const g=$('grain').getContext('2d'); g.drawImage(grainFrames[f%6],0,0);
   $('grain').style.transform=`translate(${(rnd(f)*40)|0}px,${(rnd(f+3)*40)|0}px)`;
 }
-window.render=render; window.T_END=T_END;
-document.fonts.ready.then(()=>{ window.READY=true; render(0); });
+const _render=render; window.render=function(t){ _render(t); wrapText($('stage')); };
+window.T_END=T_END;
+document.fonts.ready.then(async()=>{ if(SPR){ await Promise.all(Object.keys(SPR).map(k=>{const im=new Image(); im.src=`sprites/${k}.png`; window._pre=(window._pre||[]).concat(im); return im.decode().catch(()=>{});})); } window.render(0); window.READY=true; });
 </script>
 </body>
 </html>
