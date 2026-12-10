@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اعرض عقارك على طوبة</title>
+<style>
+@font-face{font-family:GE;src:url(assets/GESS-Bold.otf);font-weight:700}
+@font-face{font-family:GE;src:url(assets/GESS-Medium.otf);font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#2A0C72}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#2A0C72;font-family:GE,sans-serif;direction:rtl}
+.abs{position:absolute}
+.num{font-family:Arial,'Liberation Sans',sans-serif;font-weight:700}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.title{position:absolute;color:#fff;font-weight:700;text-shadow:10px 10px 0 #1A0750;white-space:nowrap;line-height:1.2;transform-origin:100% 50%}
+.box{position:absolute;white-space:nowrap}
+.box .bg{position:absolute;left:0;top:0;right:0;bottom:0;transform-origin:100% 50%;box-shadow:12px 12px 0 #1A0750}
+.box .tx{position:relative;font-weight:700;padding:14px 44px 22px;line-height:1.3}
+.cut{position:absolute;transform-origin:50% 100%}
+.stW{filter:drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(18px 18px 0 #1A0750)}
+.stL{filter:drop-shadow(7px 0 0 #C9B8FF) drop-shadow(-7px 0 0 #C9B8FF) drop-shadow(0 7px 0 #C9B8FF) drop-shadow(0 -7px 0 #C9B8FF) drop-shadow(18px 18px 0 #1A0750)}
+.icon{position:absolute;overflow:visible}
+.icon *{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.bub{position:absolute;width:236px;height:104px;background:#cfcfd4;border-radius:30px;box-shadow:8px 8px 0 rgba(26,7,80,.55)}
+.bub i{position:absolute;right:28px;height:14px;border-radius:7px;background:#9a9aa3}
+.bub:after{content:"";position:absolute;bottom:-18px;right:34px;border:14px solid transparent;border-top:20px solid #cfcfd4;border-bottom:0}
+.field{margin:0 34px 16px}
+.field .lb{font-size:25px;color:#6d6787;font-weight:500;margin-bottom:6px}
+.field .in{height:62px;border:3px solid #C9B8FF;border-radius:16px;font-size:32px;color:#1A0750;font-weight:700;padding:8px 18px 0;position:relative}
+.caret{display:inline-block;width:3px;height:34px;background:#2A0C72;vertical-align:-6px;margin-right:2px}
+.ph{width:128px;height:128px;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 4px 0 #C9B8FF}
+.notif{position:absolute;width:660px;height:148px;background:#fff;border-radius:34px;box-shadow:12px 12px 0 #1A0750;display:flex;align-items:center;padding:0 26px;gap:22px}
+.notif .dot{width:92px;height:92px;border-radius:50%;background:#2A0C72;flex:none;display:flex;align-items:center;justify-content:center}
+.notif .t1{font-size:38px;font-weight:700;color:#1A0750;line-height:1.25}
+.notif .t2{font-size:25px;font-weight:500;color:#7d76a0}
+#grain{position:absolute;left:-40px;top:-40px;width:1160px;height:2000px;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+#vig{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;background:radial-gradient(ellipse 75% 62% at 50% 50%,rgba(0,0,0,0) 58%,rgba(14,2,48,.5) 100%)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="sunburst" class="abs" style="left:-660px;top:-300px;width:2400px;height:2400px;visibility:hidden"></div>
+
+  <!-- SCENE 1 -->
+  <div id="s1" class="scene">
+    <img id="s1saud" class="cut stW" src="assets/door.png" style="left:120px;top:690px;width:824px;height:1250px">
+    <div id="sign" class="abs" style="left:520px;top:960px;width:360px;height:250px;transform-origin:50% 0">
+      <svg width="360" height="250" style="position:absolute;left:0;top:0;filter:drop-shadow(6px 0 0 #C9B8FF) drop-shadow(-6px 0 0 #C9B8FF) drop-shadow(0 6px 0 #C9B8FF) drop-shadow(0 -6px 0 #C9B8FF) drop-shadow(14px 14px 0 #1A0750)"><polygon id="signpoly" fill="#f4f2ec"/></svg>
+      <div class="abs" style="left:0;right:0;top:34px;text-align:center;font-size:92px;font-weight:700;color:#111">للإيجار</div>
+      <div class="abs" style="left:70px;right:70px;top:170px;height:14px;border-radius:7px;background:#b9b9b9"></div>
+      <div class="abs" style="left:110px;right:110px;top:198px;height:14px;border-radius:7px;background:#d0d0d0"></div>
+    </div>
+    <div id="bubs"></div>
+    <div id="s1title" class="title" style="right:80px;top:200px;font-size:200px">سعود</div>
+    <div id="s1box" class="box" style="right:80px;top:470px"><div class="bg" style="background:#C9B8FF"></div><div class="tx" style="font-size:74px;color:#2A0C72">عنده شقة فاضية</div></div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div id="s2" class="scene">
+    <div id="s2title" class="title" style="right:80px;top:190px;font-size:150px">اعرض عقارك</div>
+    <div id="s2box" class="box" style="right:80px;top:430px"><div class="bg" style="background:#1A0750;box-shadow:12px 12px 0 #C9B8FF"></div><div class="tx" style="font-size:72px;color:#fff">من جوالك</div></div>
+    <div id="phone" class="cut stL" style="left:200px;top:640px;width:856px;height:1300px">
+      <img src="assets/handphone.png" style="position:absolute;left:0;top:0;width:856px;height:1300px">
+      <div id="screen" class="abs" style="left:270px;top:34px;width:502px;height:922px;border-radius:52px;background:#fff;overflow:hidden;direction:rtl">
+        <div style="height:150px;background:#2A0C72;color:#fff;font-size:42px;font-weight:700;padding:72px 34px 0;">أضف عقارك</div>
+        <div style="height:22px"></div>
+        <div class="field"><div class="lb">نوع العقار</div><div class="in" id="f1"></div></div>
+        <div class="field"><div class="lb">الغرض</div><div class="in" id="f2"></div></div>
+        <div class="field"><div class="lb">الحي</div><div class="in" id="f3"></div></div>
+        <div class="field"><div class="lb">الغرف</div><div class="in" id="f4"></div></div>
+        <div class="field" style="margin-bottom:22px"><div class="lb">صور العقار</div>
+          <div style="display:flex;gap:16px;direction:rtl" id="phs"></div>
+        </div>
+        <div id="pubbtn" style="margin:0 34px;height:74px;border-radius:37px;background:#2A0C72;color:#fff;font-size:34px;font-weight:700;text-align:center;line-height:84px">انشر الإعلان</div>
+        <div id="done" class="abs" style="left:0;top:0;width:502px;height:922px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;opacity:0">
+          <div id="donecirc" style="width:180px;height:180px;border-radius:50%;background:#2A0C72;display:flex;align-items:center;justify-content:center">
+            <svg width="110" height="110" viewBox="0 0 110 110"><path id="check" d="M22 58 L46 80 L90 32" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+          </div>
+          <div style="font-size:44px;font-weight:700;color:#1A0750">تم نشر عقارك</div>
+        </div>
+        <div id="flash" class="abs" style="left:0;top:0;width:502px;height:922px;background:#fff;opacity:0"></div>
+      </div>
+    </div>
+    <img id="s2saud" class="cut stW" src="assets/photo.png" style="left:-150px;top:1180px;width:560px;height:844px">
+  </div>
+
+  <!-- SCENE 3 -->
+  <div id="s3" class="scene">
+    <div id="s3title" class="title" style="right:80px;top:190px;font-size:170px">ويوصل</div>
+    <div id="s3title2" class="title" style="right:80px;top:420px;font-size:112px">للي يدوّر عليه</div>
+    <img id="s3saud" class="cut stW" src="assets/call.png" style="left:-70px;top:840px;width:730px;height:1100px">
+    <div id="notifs"></div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <div id="s4" class="scene">
+    <svg id="star" class="abs" width="1300" height="1300" viewBox="-650 -650 1300 1300" style="left:-110px;top:620px"><polygon id="starpoly" fill="#F95A60"/></svg>
+    <img id="s4saud" class="cut stW" src="assets/point.png" style="left:158px;top:790px;width:764px;height:1150px">
+    <div id="s4title" class="title" style="right:80px;top:180px;font-size:190px">عقارك</div>
+    <div id="s4box" class="box" style="right:80px;top:440px"><div class="bg" style="background:#C9B8FF"></div><div class="tx" style="font-size:82px;color:#2A0C72">بين يدين المهتمين</div></div>
+  </div>
+
+  <!-- transitions -->
+  <svg id="paperA" class="abs" width="1080" height="2400" style="left:0;top:3000px"><polygon id="paperApoly" fill="#C9B8FF"/></svg>
+  <svg id="paperB" class="abs" width="1080" height="2400" style="left:0;top:3000px"><polygon id="paperBpoly" fill="#C9B8FF"/></svg>
+  <svg id="paperC" class="abs" width="1080" height="2400" style="left:0;top:3000px"><polygon id="paperCpoly" fill="#2A0C72" stroke="#1A0750" stroke-width="10"/></svg>
+  <svg id="paperD" class="abs" width="1080" height="2400" style="left:0;top:3000px"><polygon id="paperDpoly" fill="#2A0C72" stroke="#1A0750" stroke-width="10"/></svg>
+
+  <!-- SCENE 5 -->
+  <div id="s5" class="scene">
+    <div id="sparks"></div>
+    <div id="biglogo" class="abs" style="left:190px;top:520px;width:700px;height:219px"></div>
+    <div id="slogan" class="abs" style="left:0;right:0;top:830px;text-align:center;font-size:76px;font-weight:700;color:#fff;text-shadow:8px 8px 0 #1A0750">منصة على هواك</div>
+    <div id="cta" class="abs" style="left:110px;width:860px;top:1030px;height:150px;border-radius:75px;background:#F95A60;box-shadow:12px 12px 0 #1A0750;color:#fff;font-size:62px;font-weight:700;text-align:center;line-height:162px">اعرض عقارك على طوبة</div>
+    <div id="url" class="abs num" style="left:0;right:0;top:1250px;text-align:center;font-size:60px;color:#C9B8FF;direction:ltr;letter-spacing:1px">tuba.com.sa</div>
+  </div>
+
+  <div id="icons"></div>
+  <div id="smalllogo" class="abs" style="left:60px;top:70px;width:200px;height:63px"></div>
+  <canvas id="grain" width="580" height="1000"></canvas>
+  <div id="vig"></div>
+</div>
+
+<script>
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.max(a,Math.min(b,x));
+const prog = (t,a,b) => clamp((t-a)/(b-a));
+const eOut = p => 1-Math.pow(1-p,3);
+const eInOut = p => p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+const lerp = (a,b,p) => a+(b-a)*p;
+function rnd(seed){ let x=Math.sin(seed*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+function hash(s){ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))|0; return h; }
+const SM = 15; // stop-motion fps
+const q = t => Math.floor(t*SM)/SM;
+function jit(id,t,amp=3,rot=0.7){ const k=Math.floor(t*SM)+hash(id)%997; return {x:(rnd(k)-.5)*2*amp, y:(rnd(k+7.3)-.5)*2*amp, r:(rnd(k+3.1)-.5)*2*rot}; }
+
+// ---------- logo ----------
+const LOGO = `<svg viewBox="0 0 288.62 90.27" width="100%" height="100%"><g><path fill="#F95A60" d="M288.62,26l-3.57-2.28V8.24h-9.41a6.250,6.250,0,0,0-6.2,5.48L248,0h0L207.34,26l5.46,8.54,0,0a36.18,36.18,0,0,0-1.44,10.2A36.82,36.82,0,0,0,276.63,68h0a36.61,36.61,0,0,0,8.42-23.4h0v-13ZM248.22,65.8a21.170,21.170,0,1,1,21.170-21.170A21.200,21.200,0,0,1,248.22,65.8Z"/><g fill="#fff"><circle cx="18.54" cy="12.95" r="4.28"/><circle cx="30.53" cy="12.95" r="4.28"/><circle cx="76.95" cy="76.86" r="4.28"/><path d="M169.05,26.8A22.77,22.77,0,0,0,155.88,31V14.53H152a5.88,5.88,0,0,0-5.88,5.88V62.86h-11.8V49.69A22.92,22.92,0,1,0,93,63.26a23.21,23.21,0,0,0,7.36,6.47,22.83,22.83,0,0,0,10.860,2.870h13.36a13.11,13.11,0,0,1-3.21,7.8,3.82,3.82,0,0,0-.17,4.76l3.72,5.11a22.94,22.94,0,0,0,8.49-12,17.62,17.62,0,0,0,.94-5.65h34.71a22.9,22.9,0,0,0,0-45.8ZM124.57,49.69V62.86H111.42a13.18,13.18,0,1,1,13.17-13.17Zm44.48,13.17H155.88V49.7a13.17,13.17,0,1,1,13.17,13.16Z"/><path d="M74.68,42.72v7A13.18,13.18,0,0,1,61,62.83a13,13,0,0,1-9.76-5.07,27,27,0,0,1-4.85,9.08,22.74,22.74,0,0,0,15.68,5.73c12.5-.29,22.35-10.81,22.35-23.32V36.9H80.5A5.82,5.82,0,0,0,74.68,42.72Z"/><path d="M48.36,49.85v-8.1l2.22-3.47-2.22-1.43V27.23H42.5a3.89,3.89,0,0,0-3.86,3.41L25.29,22.1h0L0,38.28l3.4,5.31h0a22.54,22.54,0,0,0-.9,6.34,22.9,22.9,0,0,0,40.590,14.5h0a22.82,22.82,0,0,0,5.24-14.57ZM25.44,63.05A13.18,13.18,0,1,1,38.61,49.88,13.19,13.19,0,0,1,25.44,63.05Z"/></g></g></svg>`;
+$('smalllogo').innerHTML = LOGO; $('biglogo').innerHTML = LOGO;
+
+// ---------- icons (Tuba set, outlined, upright) ----------
+const ICONS = {
+ rose:{vb:[105.43,102.34],d:["M0,0Q2.07,50.61,52.72,51.17,50.64.57,0,0Z","M105.43,0q-2.07,50.61-52.71,51.17Q54.79.57,105.43,0Z","M0,102.34q2.07-50.6,52.72-51.17Q50.64,101.78,0,102.34Z","M105.43,102.34q-2.07-50.6-52.71-51.17Q54.790,101.78,105.43,102.34Z"]},
+ modern:{vb:[168.57,188.34],d:["M61.7,1.39V57.47L.86,82.42V187.48H167.71V54.71ZM40.53,157.54H27.85v-51H40.53ZM155,174.79H94.18V44.15L74.39,52.26V22L155,62.53Z"]},
+ seasun:{vb:[186.66,186.78],d:["M133.86,176.6a92.7,92.7,0,0,1-81.06,0Z","M164.93,152a90.73,90.73,0,0,1-10.5,10.88H32.23A90.73,90.73,0,0,1,21.73,152Z","M179.42,127.39a91,91,0,0,1-5.16,10.88H12.4a91,91,0,0,1-5.16-10.88Z","M185.39,102.78a92.56,92.56,0,0,1-1.750,10.890H3a92.56,92.56,0,0,1-1.750-10.890Z","M109.19,89.07H77.47a16.44,16.44,0,0,1,31.72,0Z","M134.93,89.07h-12.7a29.22,29.22,0,0,0-57.81,0H51.72a41.83,41.83,0,0,1,83.21,0Z","M160.24,89.07H148.51a55.35,55.35,0,0,0-110.36,0H26.42a67,67,0,0,1,133.82,0Z","M185.76,89.07H174.18a81,81,0,0,0-161.72,0H.9a92.53,92.53,0,0,1,184.86,0Z"]},
+ saudi:{vb:[67.76,108.73],d:["M0,0V108.73H17.6V82.2A16.28,16.28,0,0,1,33.88,65.92h0A16.28,16.28,0,0,1,50.16,82.2v26.53h17.6V0ZM13.94,12.47h8.17v15H13.94ZM38,51.28H29.790v-15H38Zm0-23.81H29.79v-15H38ZM53.82,51.28H45.65v-15h8.17Z"]},
+ house:{vb:[89.6,108.39],d:["M70.52,36.64V0H0V108.39H89.6V36.64ZM26.85,60H10.94V44.07H26.85Zm9.44-31.31H20.38V12.77H36.29ZM81.77,101H46.66V44.07H81.77Z"]},
+ tree:{vb:[86.68,187.71],d:["M84.14,103,57.6,11.28a15,15,0,0,0-28.51,0L2.56,103a42.44,42.44,0,0,0,32.61,53.45v30.4H51.52v-30.4A42.49,42.49,0,0,0,84.14,103Z"]},
+ flower:{vb:[182.71,177.36],d:["M.89.87Q4.46,87.71,91.36,88.68,87.79,1.84.89.87Z","M181.82.87q-3.56,86.84-90.46,87.81Q94.92,1.84,181.82.87Z","M.89,176.49Q4.46,89.65,91.36,88.68,87.79,175.52.89,176.49Z","M181.82,176.49q-3.56-86.84-90.46-87.81Q94.92,175.52,181.82,176.49Z"]}
+};
+// placements: [name, x, y, height px, color, sceneStart, sceneEnd, drawStart, drawEnd, strokePx]
+const ICON_PLACES = [
+ ['rose',   70, 300,150,'#fff',     0,    'S1', 1.15, 2.15, 6],
+ ['modern', 46,1680,170,'#fff',     0,    'S2', 4.55, 5.55, 6],
+ ['seasun',860,1660,170,'#2A0C72',  0,    'S3', 8.75, 9.75, 7],
+ ['saudi',  60, 820,150,'#fff',     0,    'S4',12.25,13.05, 6],
+ ['house', 335,1420,100,'#fff',     0,    'S5',16.35,16.95, 5],
+ ['tree',  498,1420,100,'#fff',     0,    'S5',16.50,17.10, 5],
+ ['flower',640,1420,100,'#fff',     0,    'S5',16.65,17.25, 5],
+];
+const iconEls = ICON_PLACES.map(([n,x,y,h,col,_,sc,a,b,sw])=>{
+  const ic=ICONS[n]; const w=h*ic.vb[0]/ic.vb[1]; const uw=sw*ic.vb[1]/h;
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox',`0 0 ${ic.vb[0]} ${ic.vb[1]}`); s.setAttribute('width',w); s.setAttribute('height',h);
+  s.setAttribute('class','icon'); s.style.left=x+'px'; s.style.top=y+'px';
+  s.innerHTML = ic.d.map(d=>`<path d="${d}" stroke="${col}" stroke-width="${uw}" pathLength="1" stroke-dasharray="1 1"/>`).join('');
+  $('icons').appendChild(s); return {el:s,sc,a,b};
+});
+
+// ---------- torn paper polygons ----------
+function torn(w,h,seed,top=true,bottom=true){
+  const pts=[]; const step=34, amp=26;
+  for(let x=0;x<=w+step;x+=step){ const xx=Math.min(x,w); pts.push([xx, top ? amp+ (rnd(seed+x)-.5)*2*amp : 0]); }
+  for(let x=w;x>=-step;x-=step){ const xx=Math.max(x,0); pts.push([xx, bottom ? h-amp+(rnd(seed+x+99)-.5)*2*amp : h]); }
+  return pts.map(p=>p.join(',')).join(' ');
+}
+['A','B','C','D'].forEach((k,i)=>$('paper'+k+'poly').setAttribute('points',torn(1080,2400,i*500+11)));
+// sign paper
+(function(){ const p=[],w=360,h=250; const N=10;
+  for(let i=0;i<=N;i++) p.push([i*w/N, 6+rnd(i+1)*10]);
+  for(let i=0;i<=N;i++) p.push([w-6-rnd(i+20)*10, i*h/N]);
+  for(let i=N;i>=0;i--) p.push([i*w/N, h-6-rnd(i+40)*10]);
+  for(let i=N;i>=0;i--) p.push([6+rnd(i+60)*10, i*h/N]);
+  $('signpoly').setAttribute('points',p.map(a=>a.join(',')).join(' ')); })();
+
+// starburst
+(function(){ const p=[]; const n=18; for(let i=0;i<n*2;i++){ const r= i%2? 360: 600; const a=i*Math.PI/n; p.push([Math.cos(a)*r,Math.sin(a)*r]); }
+  $('starpoly').setAttribute('points',p.map(a=>a.map(v=>v.toFixed(1)).join(',')).join(' ')); })();
+
+// sunburst
+$('sunburst').style.background = 'repeating-conic-gradient(from 0deg at 50% 50%, #C9B8FF 0deg 10deg, #b5a0fa 10deg 20deg)';
+
+// bubbles
+const BUBS=[[560,780,1.55],[820,890,1.85],[835,1230,2.15],[560,1250,2.45],[700,640,2.75]];
+const bubEls = BUBS.map(([x,y,t0],i)=>{ const d=document.createElement('div'); d.className='bub'; d.style.left=x+'px'; d.style.top=y+'px';
+  d.innerHTML=`<i style="top:26px;width:${150+rnd(i)*40}px"></i><i style="top:56px;width:${90+rnd(i+5)*60}px;background:#b3b3ba"></i>`;
+  $('bubs').appendChild(d); return {d,t0}; });
+
+// photos
+const PH_BG=[
+ 'linear-gradient(180deg,#e9e9e9 0 52%,#8d8d8d 52% 100%)',
+ 'linear-gradient(90deg,#bdbdbd 0 35%,#efefef 35% 70%,#a5a5a5 70%)',
+ 'linear-gradient(180deg,#d7d7d7 0 60%,#6f6f6f 60% 100%)'];
+const phEls = PH_BG.map((bg,i)=>{ const d=document.createElement('div'); d.className='ph'; d.style.background=bg;
+  d.innerHTML = `<div style="position:absolute;left:30px;top:22px;width:44px;height:40px;background:rgba(255,255,255,.85);border:4px solid #777"></div>`;
+  $('phs').appendChild(d); return d; });
+
+// notifications
+const NOTI=[['طلب معاينة جديد',820,9.3],['مهتم بشقتك في الشاطئ',1000,9.85],['طلب تواصل جديد',1180,10.4]];
+const MARK = `<svg viewBox="0 0 188.05 187.87" width="54" height="54"><path fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round" d="M186.86,60.39l-8.16-5.23V19.84H157.19A14.27,14.27,0,0,0,143,32.37L94,1,1.19,60.39l12.47,19.5.07,0a83.06,83.06,0,0,0-3.28,23.290,84.09,84.09,0,0,0,149,53.23v0a83.71,83.71,0,0,0,19.23-53.47V73.15ZM94.57,114.62A11.66,11.66,0,1,1,106.23,103a11.67,11.67,0,0,1-11.66,11.65"/></svg>`;
+const notEls = NOTI.map(([tx,y,t0])=>{ const d=document.createElement('div'); d.className='notif'; d.style.right='40px'; d.style.top=y+'px';
+  d.innerHTML=`<div class="dot">${MARK}</div><div><div class="t1">${tx}</div><div class="t2">طوبة · الآن</div></div>`;
+  $('notifs').appendChild(d); return {d,t0}; });
+
+// sparks
+const sparkEls=[]; for(let i=0;i<14;i++){ const s=document.createElement('div'); s.className='abs';
+  const a=i/14*Math.PI*2; s.style.cssText=`left:540px;top:630px;width:${34+ (i%3)*10}px;height:9px;border-radius:5px;background:${i%2?'#fff':'#C9B8FF'};transform-origin:0 50%`;
+  $('sparks').appendChild(s); sparkEls.push({s,a}); }
+
+// grain
+const grainFrames=[]; (function(){ const c=$('grain'); for(let k=0;k<6;k++){ const off=document.createElement('canvas'); off.width=580; off.height=1000;
+  const g=off.getContext('2d'); const im=g.createImageData(580,1000); let s=k*9973+1;
+  for(let i=0;i<im.data.length;i+=4){ s=(s*16807)%2147483647; const v=s%256; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; }
+  g.putImageData(im,0,0); grainFrames.push(off);} })();
+
+// ---------- helpers for elements ----------
+function setCut(el,id,t,t0,t1,fromY,opts={}){
+  const tq=q(t); const p=eOut(prog(tq,t0,t1)); const j=jit(id,t,opts.amp??3,opts.rot??0.8);
+  const dx=(opts.fromX||0)*(1-p);
+  el.style.transform=`translate(${dx+j.x}px,${fromY*(1-p)+j.y}px) rotate(${j.r+(opts.baseRot||0)}deg)`;
+  el.style.visibility = (tq>=t0)?'visible':'hidden';
+}
+function setTitle(el,t,t0){
+  const p=prog(t,t0,t0+0.32); const e=eOut(p);
+  el.style.opacity=p>0?Math.min(1,p*2.2):0; el.style.transform=`scale(${lerp(0.55,1,e)})`;
+}
+function setBox(el,t,t0){
+  const pb=eOut(prog(t,t0,t0+0.3)); const pt=eOut(prog(t,t0+0.22,t0+0.5));
+  el.style.visibility = t>=t0?'visible':'hidden';
+  el.querySelector('.bg').style.transform=`scaleX(${pb})`;
+  const tx=el.querySelector('.tx'); tx.style.opacity=pt; tx.style.transform=`translateX(${(1-pt)*-30}px)`;
+}
+function typed(el,text,t,t0,t1,isNum,showCaret){
+  const n = Math.round(prog(t,t0,t1)*text.length); const s=text.slice(0,n);
+  const caret = (showCaret && Math.floor(t*4)%2===0) ? '<span class="caret"></span>' : '';
+  el.innerHTML = (isNum? `<span class="num">${s}</span>` : s) + caret;
+}
+function paperY(t,t0,t1,y0,y1,ease=eInOut){ return lerp(y0,y1,ease(prog(t,t0,t1))); }
+
+// timeline constants
+const T_END=18.5;
+const SW1 = 3.6, SW1e=4.25;   // lilac paper up
+const CIRC0=8.0, CIRC1=8.6;    // circle open
+const SW3=11.3, SW3e=11.85;    // purple paper down
+const SW4=13.7;                // two papers down
+
+function render(t){
+  // --- paper transitions ---
+  const yA = t>=SW1 && t<=SW1e+0.05 ? paperY(t,SW1,SW1e,1920,-2450) : 3000;  // up
+  $('paperA').style.top = yA+'px';
+  const yC = t>=SW3 && t<=SW3e+0.05 ? paperY(t,SW3,SW3e,-2450,1960) : 3000;   // down
+  $('paperC').style.top = yC+'px';
+  const yB = t>=SW4 && t<=SW4+0.65 ? paperY(t,SW4,SW4+0.6,-2450,1960) : 3000; // lilac down passes
+  $('paperB').style.top = yB+'px';
+  const yD = t>=SW4+0.16 ? paperY(t,SW4+0.16,SW4+0.66,-2450,-240,eOut) : 3000; // purple down, stays
+  $('paperD').style.top = yD+'px';
+
+  // scene switching
+  const s1on = t < SW1 || (t<=SW1e && yA > -240);
+  const s2on = !s1on && t < CIRC1+0.05;
+  const s3on = t >= CIRC0 && (t < SW3 || (t<=SW3e && yC < -200+0) );
+  const s4on = t >= SW3 && !s3on && t < SW4+0.4;
+  const s5on = t >= SW4+0.3;
+  const vis = {S1:s1on,S2:s2on,S3:s3on,S4:s4on,S5:s5on};
+  $('s1').style.display=s1on?'block':'none';
+  $('s2').style.display=s2on?'block':'none';
+  $('s3').style.display=s3on?'block':'none';
+  $('s4').style.display=s4on?'block':'none';
+  $('s5').style.display=s5on?'block':'none';
+
+  // background colour
+  $('stage').style.background = '#2A0C72';
+
+  // circle reveal for scene 3 (sunburst + content)
+  const cr = lerp(0,1150,eOut(prog(t,CIRC0,CIRC1)));
+  const clip = `circle(${cr}px at 540px 1000px)`;
+  $('s3').style.clipPath = t<CIRC1?clip:'none';
+  const sb=$('sunburst'); sb.style.visibility = s3on?'visible':'hidden';
+  sb.style.clipPath = t<CIRC1 ? `circle(${cr}px at ${540+660}px ${1000+300}px)` : 'none';
+  sb.style.transform = `rotate(${t*14}deg)`;
+
+  // ---------------- SCENE 1 ----------------
+  if(s1on){
+    setCut($('s1saud'),'s1',t,0.12,0.8,1300,{amp:2.5,rot:0.5});
+    setTitle($('s1title'),t,0.5);
+    setBox($('s1box'),t,0.85);
+    const sg=$('sign'); const tq=q(t); const p=eOut(prog(tq,1.15,1.5)); const j=jit('sign',t,2,1.2);
+    sg.style.visibility=tq>=1.15?'visible':'hidden';
+    sg.style.transform=`translate(${(1-p)*420+j.x}px,${j.y}px) rotate(${-5+j.r+Math.sin(t*3)*1.5}deg) scale(${lerp(.7,1,p)})`;
+    bubEls.forEach(({d,t0},i)=>{ const tq=q(t); const a=prog(tq,t0,t0+0.18), f=prog(tq,t0+0.75,t0+1.1);
+      d.style.opacity = a*(1-f); d.style.transform=`translateY(${-70*prog(tq,t0,t0+1.1)}px) scale(${lerp(.4,1,eOut(a))*lerp(1,.6,f)})`; });
+  }
+  // ---------------- SCENE 2 ----------------
+  if(s2on){
+    setTitle($('s2title'),t,4.15);
+    setBox($('s2box'),t,4.42);
+    setCut($('phone'),'ph',t,3.95,4.5,1300,{amp:2,rot:0.35});
+    const caretOn = (t>4.6 && t<6.05);
+    typed($('f1'),'شقة',t,4.75,5.0,false,caretOn&&t<5.0);
+    typed($('f2'),'إيجار',t,5.1,5.4,false,caretOn&&t>=5.0&&t<5.45);
+    typed($('f3'),'الشاطئ',t,5.5,5.85,false,caretOn&&t>=5.45&&t<5.9);
+    typed($('f4'),'3',t,5.95,5.99,true,caretOn&&t>=5.9);
+    [6.15,6.4,6.65].forEach((t0,i)=>{ const p=eOut(prog(t,t0,t0+0.18)); phEls[i].style.opacity=p>0?1:0; phEls[i].style.transform=`scale(${lerp(.3,1,p)})`; });
+    let fl=0; [6.15,6.4,6.65].forEach(t0=>{ if(t>=t0 && t<t0+0.1) fl=0.7; });
+    $('flash').style.opacity=fl;
+    const pb=$('pubbtn'); const pr = (t>=7.0 && t<7.15) ? 0.92 : 1; pb.style.transform=`scale(${pr})`; pb.style.background = (t>=7.0&&t<7.2)?'#1A0750':'#2A0C72';
+    const dp=prog(t,7.22,7.4); $('done').style.opacity=dp;
+    $('donecirc').style.transform=`scale(${lerp(.4,1,eOut(prog(t,7.22,7.5)))})`;
+    $('check').style.strokeDasharray='1 1'; $('check').style.strokeDashoffset = 1-eOut(prog(t,7.4,7.7));
+    // Saud photographing
+    const s=$('s2saud'); const tq=q(t); const pin=eOut(prog(tq,5.95,6.3)), pout=prog(tq,7.55,7.85);
+    const j=jit('s2s',t,2.5,.6);
+    s.style.visibility = tq>=5.95 && pout<1 ? 'visible':'hidden';
+    s.style.transform=`translate(${-560*(1-pin) - 560*eInOut(pout) + j.x}px,${j.y}px) rotate(${j.r}deg)`;
+  }
+  // ---------------- SCENE 3 ----------------
+  if(s3on){
+    setTitle($('s3title'),t,8.45);
+    setTitle($('s3title2'),t,8.8);
+    setCut($('s3saud'),'s3',t,8.3,8.9,1200,{amp:2.5,rot:.5});
+    notEls.forEach(({d,t0})=>{ const tq=q(t); const p=eOut(prog(tq,t0,t0+0.35)); const j=jit('n'+t0,t,1.5,0);
+      d.style.visibility=tq>=t0?'visible':'hidden'; d.style.transform=`translate(${(1-p)*760+j.x}px,${j.y}px)`; });
+  }
+  // ---------------- SCENE 4 ----------------
+  if(s4on){
+    const sp=eOut(prog(t,11.45,11.95));
+    $('star').style.transform=`scale(${sp}) rotate(${t*22}deg)`;
+    setCut($('s4saud'),'s4',t,11.55,12.05,1200,{amp:2.5,rot:.5});
+    setTitle($('s4title'),t,11.85);
+    setBox($('s4box'),t,12.15);
+  }
+  // ---------------- SCENE 5 ----------------
+  if(s5on){
+    const lp=prog(t,14.4,14.75); const le = lp<1 ? eOut(lp)*1.0 : 1;
+    const bl=$('biglogo'); bl.style.opacity = lp>0?1:0; bl.style.transform=`scale(${lerp(.2,1,le)})`;
+    sparkEls.forEach(({s,a},i)=>{ const p=prog(t,14.45,15.05); const r=lerp(260,520,eOut(p));
+      s.style.opacity = p>0 && p<1 ? (1-p) : 0;
+      s.style.transform=`translate(${Math.cos(a)*r}px,${Math.sin(a)*r*0.75}px) rotate(${a*180/Math.PI}deg)`; });
+    const sp=eOut(prog(t,15.0,15.35)); $('slogan').style.opacity=sp; $('slogan').style.transform=`translateY(${(1-sp)*40}px)`;
+    const cp=eOut(prog(t,15.5,15.85)); const c=$('cta'); c.style.opacity=cp>0?1:0; c.style.transform=`scale(${lerp(.5,1,cp)})`;
+    const up=eOut(prog(t,16.0,16.3)); $('url').style.opacity=up; $('url').style.transform=`translateY(${(1-up)*30}px)`;
+  }
+  // icons
+  iconEls.forEach(({el,sc,a,b})=>{ const on=vis[sc]; el.style.visibility=on?'visible':'hidden';
+    const p=eOut(prog(t,a,b)); el.querySelectorAll('path').forEach(pt=>pt.setAttribute('stroke-dashoffset',1-p)); });
+  // small logo: hidden in final scene
+  $('smalllogo').style.visibility = s5on ? 'hidden':'visible';
+  // grain
+  const f=Math.floor(t*30); const g=$('grain').getContext('2d'); g.drawImage(grainFrames[f%6],0,0);
+  $('grain').style.transform=`translate(${(rnd(f)*40)|0}px,${(rnd(f+3)*40)|0}px)`;
+}
+window.render=render; window.T_END=T_END;
+document.fonts.ready.then(()=>{ window.READY=true; render(0); });
+</script>
+</body>
+</html>
